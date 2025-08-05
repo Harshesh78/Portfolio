@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harshesh Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+  --bg-light: #f4f7fa;
+  --bg-dark: #1f2937;
+  --text-light: #1e293b;
+  --text-dark: #f3f4f6;
+  --primary: #3b82f6;
+  --accent: #10b981;
+  --card-light: #ffffff;
+  --card-dark: #374151;
+}
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+body:not(.dark) {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* Optional: card light mode */
+body:not(.dark) .project,
+body:not(.dark) .skill {
+  background: var(--card-light);
+}
+
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  transition: background 0.3s, color 0.3s;
+}
+
+header {
+  background: var(--primary);
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row; /* Ensures horizontal layout */
+  flex-wrap: wrap; /* Allows wrapping if space is tight */
+  color: white;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  flex-direction: row;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+#hero {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+#hero img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.8rem;
+}
+
+#hero h1 {
+  font-size: 2.2rem;
+  margin: 0.5rem 0;
+}
+
+.section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.skill {
+  background-color: var(--card-dark);
+  padding: 0.8rem;
+  border-radius: 10px;
+  text-align: center;
+  width: 100px;
+  transition: transform 0.3s, background 0.3s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.skill img {
+  width: 40px;
+  margin-bottom: 0.4rem;
+}
+
+.skill p {
+  font-weight: 600;
+  margin: 0;
+}
+
+.skill:hover {
+  transform: scale(1.1);
+  background-color: var(--accent);
+  color: white;
+}
+
+.full-width-section {
+  width: 100%;
+  background-color: var(--bg-dark);
+  padding: 2rem 1rem;
+}
+ section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+
+  .projects-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem; /* Increased spacing between cards */
+}
+
+    .flip-card {
+  background-color: transparent;
+  width: 320px;
+  height: 400px;
+  perspective: 1000px;
+  margin: 1rem; /* ✅ Added margin around each card */
+   }
+
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      padding: 1rem;
+      background: var(--card-dark);
+      color: var(--text-dark);
+    }
+
+    .flip-card-front {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-card-back img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 600px;
+  margin: auto;
+}
+
+input, textarea {
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+button {
+  padding: 0.7rem 1.2rem;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #0f766e;
+}
+
+footer {
+  text-align: center;
+  background: var(--primary);
+  color: white;
+  padding: 1.2rem;
+  margin-top: 2rem;
+}
+
+/* Responsive for tablets */
+@media (max-width: 1024px) {
+  .section {
+    padding: 1.5rem 1rem;
+  }
+
+  .project {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .project-image img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .skills-grid {
+    gap: 1rem;
+  }
+}
+
+
+
+
+  </style>
+</head>
+<body class="dark">
+  <header>
+    <h2>Harshesh</h2>
+    <nav>
+      <ul>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-toggle" id="themeBtn">☀️</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <img src="download.png" alt="Profile Picture" />
+    <h1>Hello, I'm Harshesh 👋</h1>
+    <p>Full Stack Web Developer | JavaScript | Laravel | Node.js</p>
+  </section>
+<section id="skills" class="section">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+      <p>HTML</p>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+      <p>CSS</p>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+      <p>JavaScript</p>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+      <p>Node.js</p>
+    </div>
+    <div class="skill">
+      <img src="download (1).png" alt="Laravel">
+      <p>Laravel</p>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB">
+      <p>MongoDB</p>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+      <p>Python</p>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django">
+      <p>Django</p>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" alt="Go">
+      <p>Golang</p>
+    </div>
+    <div class="skill">
+      <img src="download (2).png" alt="Go">
+      <p>php</p>
+    </div>
+  </div>
+</section>
+
+  <section id="projects" class="section">
+    <h2 style="text-align: center;">My Projects</h2>
+    <div class="projects-container">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>Car Showcase Website</h3>
+            <p>Browse various car models with search & filter. Smooth transitions, sliders, responsive.</p>
+            <ul>
+              <li><strong>Tech:</strong> HTML, CSS, JS</li>
+              <li><strong>Role:</strong> Frontend Developer</li>
+              <li><strong>Duration:</strong> 2 weeks</li>
+            </ul>
+          </div>
+          <div class="flip-card-back">
+            <img src="modern-automobile-classic-technology-wheel-traffic_665346-119.avif" alt="Car Showcase">
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>E-Pipeline Mart</h3>
+            <p>Search, book & manage pipeline products. Admin panel + EmailJS integration.</p>
+            <ul>
+              <li><strong>Tech:</strong> Node.js, Express, MongoDB</li>
+              <li><strong>Role:</strong> Full Stack</li>
+              <li><strong>Duration:</strong> 1 month</li>
+            </ul>
+          </div>
+          <div class="flip-card-back">
+            <img src="images.jpeg" alt="E-Pipeline Mart">
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>Travel Booking Portal</h3>
+            <p>Search, book travel packages. Admin tools, confirmation emails with EmailJS.</p>
+            <ul>
+              <li><strong>Tech:</strong> Node.js, Express, MongoDB</li>
+              <li><strong>Role:</strong> Full Stack</li>
+              <li><strong>Duration:</strong> 1 month</li>
+            </ul>
+          </div>
+          <div class="flip-card-back">
+            <img src="download (1).jpeg" alt="Travel Portal">
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>Hotel Management Website</h3>
+            <p>Hotel reservations, customer data & room availability management. Admin panel.</p>
+            <ul>
+              <li><strong>Tech:</strong> HTML, CSS, React, Node.js</li>
+              <li><strong>Role:</strong> Full Stack</li>
+              <li><strong>Duration:</strong> 3 weeks</li>
+            </ul>
+          </div>
+          <div class="flip-card-back">
+            <img src="643074969.jpg" alt="Hotel Management">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="contact" class="section">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" name="user_name" placeholder="Your Name" required />
+      <input type="email" name="user_email" placeholder="Your Email" required />
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Harshesh Panchal. All rights reserved.</p>
+  </footer>
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("WqNBCvg5qG4_BCdGA"); // Replace with your EmailJS public key
+  })();
+</script>
+  <script>
+        document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+    });
+    const btn = document.getElementById('themeBtn');
+    const body = document.body;
+
+    // set button icon on load
+    btn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+
+    // toggle theme
+    btn.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      btn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+  </script>
+  <script>
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm("service_k7sptyi", "template_8s81o1l", this)
+      .then(function() {
+        alert("Message sent successfully!");
+        document.getElementById("contactForm").reset();
+      }, function(error) {
+        alert("Failed to send message. Please try again.");
+        console.error("EmailJS error:", error);
+      });
+  });
+</script>
+
+</body>
+</html>
